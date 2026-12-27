@@ -1,0 +1,10 @@
+function openInExternalBrowserFallback() {
+  const pageUrl = window.location.href;
+  // Agar hosted http/https URL hai to intent try karein
+  if (pageUrl.startsWith("http")) {
+    const intentUrl = "intent://" + pageUrl.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+    window.location.href = intentUrl;
+    return;
+  }
+  statusText.textContent = "Local app mein download block hai — Screenshot lein ya URL host karein.";
+}
